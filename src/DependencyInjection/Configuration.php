@@ -18,15 +18,7 @@ class Configuration implements ConfigurationInterface
      */
     public function getConfigTreeBuilder(): TreeBuilder
     {
-        if (! method_exists('Symfony\Component\Config\Definition\Builder\TreeBuilder', 'getRootNode')) {
-            // This is the pre 4.2 way
-            $builder = new TreeBuilder();
-            $builder->root('ctissier_phpoffice');
-        } else {
-            $builder = new TreeBuilder('ctissier_phpoffice');
-            $builder->getRootNode($builder, 'ctissier_phpoffice');
-        }
-
+        $builder = new TreeBuilder('ctissier_phpoffice');
 
         return $builder;
     }
